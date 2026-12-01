@@ -6,30 +6,17 @@
 
 **四大引擎反向搜图** —— AnimeTrace 认角色 · SauceNAO 找出处 · Google Lens 兜底 · Yandex 找相似
 
-[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](https://github.com/OMSociety/astrbot_plugin_reverse_searcher)
-[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A5v4-green.svg)](https://github.com/AstrBotDevs/AstrBot)
+[![Version](https://img.shields.io/github/v/tag/OMSociety/astrbot_plugin_reverse_searcher?label=version&color=blue)](https://github.com/OMSociety/astrbot_plugin_reverse_searcher/releases)
+[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A54.30.0-green.svg)](https://github.com/AstrBotDevs/AstrBot)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-orange.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/OMSociety/astrbot_plugin_reverse_searcher)](https://github.com/OMSociety/astrbot_plugin_reverse_searcher/stargazers)
 [![Issues](https://img.shields.io/github/issues/OMSociety/astrbot_plugin_reverse_searcher)](https://github.com/OMSociety/astrbot_plugin_reverse_searcher/issues)
 
-[核心特性](#核心特性) • [功能概览](#功能概览) • [快速开始](#快速开始) • [支持的搜索引擎](#支持的搜索引擎) • [配置项说明](#配置项说明) • [LLM 可调用工具](#llm-可调用工具) • [常见问题](#常见问题) • [更新日志](CHANGELOG.md)
+[功能概览](#功能概览) • [快速开始](#快速开始) • [支持的搜索引擎](#支持的搜索引擎) • [配置项说明](#配置项说明) • [LLM 可调用工具](#llm-可调用工具) • [更新日志](CHANGELOG.md)
 
 </div>
 
-> 本项目由 AI 编写，部分源码基于 [astrbot_plugin_img_rev_searcher_Ver2](https://github.com/Yanlyn/astrbot_plugin_img_rev_searcher_Ver2)
-
----
-
-## 核心特性
-
-| 特性 | 说明 |
-|------|------|
-| **四大搜索引擎** | AnimeTrace 认角色、SauceNAO 找出处、Google Lens 综合兜底、Yandex 找相似，各司其职 |
-| **关键词触发** | 发送 `以图搜图` + 图片即可搜索，支持引擎别名快捷指定（`a`/`s`/`g`/`y`） |
-| **LLM 主动搜图** | 机器人根据对话意图自主判断何时搜图、用哪个引擎，无需手动指令 |
-| **意图路由** | 基于关键词加权匹配自动选择最优引擎——说「这是谁」自动走 AnimeTrace |
-| **精美结果卡片** | 搜索结果渲染为现代卡片图片（引擎色渐变 Header、相似度彩色徽章、AI 检测标签），云端文转图不可达时自动降级 PIL |
-| **多引擎自由切换** | 引擎按需启停，失败时提示原因，可手动更换引擎重搜 |
+> 部分源码基于 [astrbot_plugin_img_rev_searcher_Ver2](https://github.com/Yanlyn/astrbot_plugin_img_rev_searcher_Ver2)
 
 ---
 
@@ -39,6 +26,8 @@
 搜索完成后自动生成一张卡片图片：源图 + 结果缩略图同框，相似度一目了然：
 
 <img src="https://raw.githubusercontent.com/OMSociety/astrbot_plugin_reverse_searcher/main/docs/search_example.png" alt="搜索结果卡片示例" width="480" />
+
+卡片优先走 AstrBot 云端文转图（t2i）；云端不可达或超时时自动降级为内置 PIL 绘制，卡片仍会生成。
 
 ### 关键词触发
 发送 `以图搜图` 并附上图片（或回复引用消息），即可按引导完成搜索：
@@ -77,6 +66,8 @@
 
 ### 第一步：安装
 
+需要 AstrBot 4.30.0 及以上。
+
 AstrBot WebUI → 插件市场 → 搜索 `astrbot_plugin_reverse_searcher`
 
 ### 第二步：最小配置（装好即用）
@@ -101,6 +92,8 @@ AstrBot WebUI → 插件市场 → 搜索 `astrbot_plugin_reverse_searcher`
 | **yandex** | 相似图片搜索 | 建议配 Cookie（Yandex 反爬严格，未配置时可能 CAPTCHA/无结果） |
 | **saucenao** | 综合出处搜索，Pixiv 插画首选 | 建议配 `api_key` |
 | **google** | Google Lens 综合兜底 | 需 SerpAPI Key |
+
+> **提示**：引擎是否可达由服务器出口网络决定；搜索偏慢或没有结果时，先在 `proxies` 填入代理地址，再重试。
 
 ---
 
@@ -143,7 +136,7 @@ AstrBot WebUI → 插件市场 → 搜索 `astrbot_plugin_reverse_searcher`
 | `google.hl` / `country` / `max_results` | 语言 / 地区 / 最大结果数 |
 | `saucenao.api_key` / `minsim` / `numres` | API Key / 最低相似度 / 结果数 |
 | `yandex.max_results` / `use_ru_fallback` | 结果数 / `.ru` 域名回退 |
-| `yandex.cookies` | **Yandex Cookie**（反爬严格，不填可能 CAPTCHA 无结果，获取方法见 Q4） |
+| `yandex.cookies` | **Yandex Cookie**（反爬严格，不填可能 CAPTCHA 无结果；从浏览器开发者工具的请求头复制整段 Cookie） |
 
 > **隐私披露：本地图会上传第三方图床**——使用**本地图片**搜 **Google / Yandex** 时，插件需把图片先上传到临时图床（`tmpfiles.org` / `uguu.se` / `litterbox.catbox.moe` / `tmp.ninja`）再以 URL 形式搜索。**这意味着你的图片会被上传到公网临时图床**，保留时长由第三方决定。若需关闭，将 `allow_third_party_image_host` 设为 `false`（此时这两引擎不可用本地图搜，需改用图片 URL 或换用其他引擎）。
 
@@ -207,50 +200,6 @@ AstrBot WebUI → 插件市场 → 搜索 `astrbot_plugin_reverse_searcher`
 | `engine` | string | **必填**，引擎名：`animetrace` / `saucenao` / `google` / `yandex` |
 
 ---
-
-## 常见问题
-
-### Q1：哪些引擎需要 API Key？
-
-| 引擎 | 需要配置 |
-|------|---------|
-| AnimeTrace / Yandex | 不需要，装好即用 |
-| SauceNAO | 建议配置 `api_key`（[免费申请](https://saucenao.com/user.php)，每日 150 次） |
-| Google | 需要 [SerpAPI Key](https://serpapi.com/)（推荐）或 Zenserp Key |
-
-### Q2：国内服务器搜图很慢 / 搜不到？
-
-在 `proxies` 配置代理（如 `http://127.0.0.1:7890`）。SauceNAO、Google、Yandex 等引擎对国内 IP 有风控，代理是必需的。
-
-### Q3：搜索结果卡片图没生成？
-
-插件优先走 AstrBot 云端文转图（t2i）渲染 HTML 卡片；若云端不可达/超时，**自动降级为内置 PIL 渲染**（仍会出图）。若两者都失败才回退纯文本。升级 AstrBot 到最新版可改善云端渲染稳定性。
-
-### Q4：Yandex 的 Cookie 怎么获取、填什么？
-
-Cookie 就是浏览器登录网站后自动保存的一段身份凭证。要填的是**一整行 `name1=value1; name2=value2` 格式的字符串**。两种获取方法（任选其一）：
-
-**方法一：控制台一键获取（最简单，先试这个）**
-1. 浏览器访问 https://yandex.com/images 并**登录**
-2. 按 **F12** → 点顶部 **Console（控制台）** 标签页
-3. 在下方输入框输入 `document.cookie` 然后**回车**
-4. 控制台会直接输出一整行 Cookie 字符串 → **复制它**（形如 `yandexuid=1587138991653; ymex=1986384493.yrts.159; ...`）
-5. 局限：拿不到 **HttpOnly** 的字段——**Yandex 部分关键字段是 HttpOnly，建议用方法二**
-
-**方法二：Network 面板（完整版，Yandex 建议）**
-1. 登录 https://yandex.com/images 后按 **F12** → 点 **Network（网络）** 标签页
-2. **注意：顶部那个过滤输入框不要填任何东西**（填了会过滤掉请求，列表变空！），保持空白
-3. **刷新页面**（F5）→ 左侧出现请求列表 → **点击第一条请求**
-4. 右侧打开 **Headers（标头）** → 往下找 **Request Headers（请求标头）** 区域
-5. 找到 **`Cookie:`** 开头的那一行 → **复制整行**（`Cookie:` 等号后面的完整内容）
-
-复制的内容形如（值以实际为准）：
-```
-yandexuid=1587138991653; ymex=1986384493.yrts.159; Session_id=3:163...:0
-```
-把整行粘贴到插件配置 `default_params.yandex.cookies` 即可。
-
-> **提示**：Yandex 反爬严格，不填 Cookie 可能触发验证码导致搜索无结果。从插件实际请求的域名（yandex.com）获取最稳妥。
 
 ## 更新日志
 

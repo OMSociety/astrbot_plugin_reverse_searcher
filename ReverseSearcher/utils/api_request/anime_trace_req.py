@@ -2,7 +2,7 @@ from json import loads as json_loads
 from pathlib import Path
 from typing import Any
 
-from typing_extensions import override
+from typing import override
 
 from ..ext_tools import read_file
 from ..response_parser import AnimeTraceResponse

@@ -4,7 +4,7 @@ from typing import Any
 
 import httpx
 from astrbot.api import logger
-from typing_extensions import override
+from typing import override
 
 from ..response_parser.google_lens_parser import GoogleLensResponse
 from .base_req import BaseSearchReq

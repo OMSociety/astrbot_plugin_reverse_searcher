@@ -6,28 +6,15 @@
 
 **Reverse image search powered by four engines** — AnimeTrace recognizes characters · SauceNAO finds the source · Google Lens as the catch-all · Yandex finds similar images
 
-[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](https://github.com/OMSociety/astrbot_plugin_reverse_searcher)
-[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A5v4-green.svg)](https://github.com/AstrBotDevs/AstrBot)
+[![Version](https://img.shields.io/github/v/tag/OMSociety/astrbot_plugin_reverse_searcher?label=version&color=blue)](https://github.com/OMSociety/astrbot_plugin_reverse_searcher/releases)
+[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A54.30.0-green.svg)](https://github.com/AstrBotDevs/AstrBot)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-orange.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/OMSociety/astrbot_plugin_reverse_searcher)](https://github.com/OMSociety/astrbot_plugin_reverse_searcher/stargazers)
 [![Issues](https://img.shields.io/github/issues/OMSociety/astrbot_plugin_reverse_searcher)](https://github.com/OMSociety/astrbot_plugin_reverse_searcher/issues)
 
 </div>
 
-> This project was written by AI; part of the source code is based on [astrbot_plugin_img_rev_searcher_Ver2](https://github.com/Yanlyn/astrbot_plugin_img_rev_searcher_Ver2)
-
----
-
-## Key Features
-
-| Feature | Description |
-|------|------|
-| **Four search engines** | AnimeTrace recognizes characters, SauceNAO finds the source, Google Lens serves as the comprehensive fallback, and Yandex finds similar images — each with its own role |
-| **Keyword trigger** | Send `以图搜图` (reverse image search) plus an image to search; engine aliases (`a`/`s`/`g`/`y`) allow quick engine selection |
-| **LLM-driven search** | The bot decides on its own when to search and which engine to use based on conversational intent — no manual commands needed |
-| **Intent routing** | Automatically picks the best engine via weighted keyword matching — say "who is this" and AnimeTrace is selected |
-| **Beautiful result cards** | Search results are rendered as modern card images (engine-colored gradient header, colorful similarity badges, AI-detection labels); automatically falls back to PIL when the cloud text-to-image service is unreachable |
-| **Free multi-engine switching** | Enable/disable engines as needed; on failure the reason is reported and you can retry with another engine |
+> Part of the source code is based on [astrbot_plugin_img_rev_searcher_Ver2](https://github.com/Yanlyn/astrbot_plugin_img_rev_searcher_Ver2)
 
 ---
 
@@ -37,6 +24,8 @@
 After a search completes, a card image is generated automatically: the source image and result thumbnails side by side, with similarity at a glance:
 
 <img src="https://raw.githubusercontent.com/OMSociety/astrbot_plugin_reverse_searcher/main/docs/search_example.png" alt="search result card example" width="480" />
+
+Cards go through AstrBot's cloud text-to-image (t2i) service first; when that service is unreachable or times out, the card falls back to the built-in PIL renderer and is still produced.
 
 ### Keyword trigger
 Send `以图搜图` with an image (or reply to a quoted message) and follow the prompts to complete the search:
@@ -75,6 +64,8 @@ No need to specify an engine — just state your intent and one is chosen automa
 
 ### Step 1: Installation
 
+Requires AstrBot 4.30.0 or later.
+
 AstrBot WebUI → Plugin marketplace → search for `astrbot_plugin_reverse_searcher`
 
 ### Step 2: Minimal configuration (works out of the box)
@@ -99,6 +90,8 @@ The plugin depends on `httpx`, `Pillow`, `pyquery`, etc.; AstrBot handles these 
 | **yandex** | Similar image search | Cookie recommended (Yandex has strict anti-scraping; without it you may get CAPTCHA or no results) |
 | **saucenao** | General source search; first choice for Pixiv illustrations | `api_key` recommended |
 | **google** | Google Lens catch-all | Requires a SerpAPI Key |
+
+> **Note**: Whether an engine is reachable depends on the server's egress network. If searches are slow or return nothing, set a proxy address in `proxies` and retry.
 
 ---
 
@@ -143,7 +136,7 @@ The plugin depends on `httpx`, `Pillow`, `pyquery`, etc.; AstrBot handles these 
 | `google.hl` / `country` / `max_results` | Language / region / maximum number of results |
 | `saucenao.api_key` / `minsim` / `numres` | API key / minimum similarity / number of results |
 | `yandex.max_results` / `use_ru_fallback` | Number of results / `.ru` domain fallback |
-| `yandex.cookies` | **Yandex Cookie** (strict anti-scraping; without it you may get a CAPTCHA and no results; see Q4 for how to obtain it) |
+| `yandex.cookies` | **Yandex Cookie** (strict anti-scraping; without it you may get a CAPTCHA and no results; copy the entire Cookie line from the request headers in your browser's developer tools) |
 
 > **Privacy notice: local images are uploaded to third-party image hosts** — when searching **Google / Yandex** with **local images**, the plugin must first upload the image to a temporary image host (`tmpfiles.org` / `uguu.se` / `litterbox.catbox.moe` / `tmp.ninja`) and then search by URL. **This means your image will be uploaded to a public temporary image host**, and how long it is retained is decided by the third party. To disable this, set `allow_third_party_image_host` to `false` (in that case these two engines cannot search local images; use an image URL or switch to another engine instead).
 
@@ -207,50 +200,6 @@ Search with a specified engine; called when the user explicitly requests a parti
 | `engine` | string | **Required**, engine name: `animetrace` / `saucenao` / `google` / `yandex` |
 
 ---
-
-## FAQ
-
-### Q1: Which engines need an API Key?
-
-| Engine | Configuration |
-|------|---------|
-| AnimeTrace / Yandex | None — works out of the box |
-| SauceNAO | `api_key` recommended ([free registration](https://saucenao.com/user.php), 150 requests per day) |
-| Google | Requires a [SerpAPI Key](https://serpapi.com/) (recommended) or a Zenserp Key |
-
-### Q2: Searches are slow / fail on servers in mainland China?
-
-Configure a proxy in `proxies` (e.g. `http://127.0.0.1:7890`). Engines such as SauceNAO, Google, and Yandex apply risk controls to mainland Chinese IPs, so a proxy is essential.
-
-### Q3: The result card image isn't generated?
-
-The plugin prefers AstrBot's cloud text-to-image (t2i) service to render HTML cards; if the cloud service is unreachable or times out, it **automatically falls back to built-in PIL rendering** (an image is still produced). Only if both fail does it fall back to plain text. Upgrading AstrBot to the latest version improves cloud rendering stability.
-
-### Q4: How do I get the Yandex Cookie, and what do I paste in?
-
-A Cookie is a credential your browser automatically saves after you log in to a website. What you need to paste is **one entire line in `name1=value1; name2=value2` format**. Two ways to get it (choose either):
-
-**Method 1: one command in the Console (simplest — try this first)**
-1. Visit https://yandex.com/images in your browser and **log in**
-2. Press **F12** → click the **Console** tab at the top
-3. Type `document.cookie` into the input area below and press **Enter**
-4. The Console prints the entire Cookie string → **copy it** (something like `yandexuid=1587138991653; ymex=1986384493.yrts.159; ...`)
-5. Limitation: fields marked **HttpOnly** cannot be retrieved this way — **some key Yandex fields are HttpOnly, so Method 2 is recommended**
-
-**Method 2: Network panel (complete; recommended for Yandex)**
-1. After logging in to https://yandex.com/images, press **F12** → click the **Network** tab
-2. **Note: do not type anything into the filter box at the top** (typing filters out requests and empties the list!), leave it blank
-3. **Refresh the page** (F5) → a request list appears on the left → **click the first request**
-4. On the right, open **Headers** → scroll down to the **Request Headers** section
-5. Find the line starting with **`Cookie:`** → **copy the entire line** (everything after `Cookie:`)
-
-The copied content looks like this (actual values vary):
-```
-yandexuid=1587138991653; ymex=1986384493.yrts.159; Session_id=3:163...:0
-```
-Paste the entire line into the plugin configuration `default_params.yandex.cookies`.
-
-> **Note**: Yandex has strict anti-scraping; without a Cookie a CAPTCHA may appear and the search returns nothing. Getting it from the domain the plugin actually requests (yandex.com) is the most reliable.
 
 ## Changelog
 

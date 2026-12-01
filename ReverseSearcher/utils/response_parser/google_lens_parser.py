@@ -3,7 +3,7 @@ from typing import Any, Iterator
 from urllib.parse import urlparse
 
 from astrbot.api import logger
-from typing_extensions import override
+from typing import override
 
 from .base_parser import BaseResParser, BaseSearchResponse
 

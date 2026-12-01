@@ -71,7 +71,7 @@ ENGINE_REGISTRY: dict[str, EngineDef] = {
 # 便捷别名
 ALL_ENGINES: list[str] = list(ENGINE_REGISTRY.keys())
 
-# 兼容旧 COLOR_THEME（绘制表格用）
+# 引擎介绍表格配色（PIL 渲染用，见 engine_intro_pil.py）
 COLOR_THEME: dict[str, tuple] = {
     "bg": (255, 255, 255),
     "header_bg": (67, 99, 216),

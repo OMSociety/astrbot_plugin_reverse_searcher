@@ -1,6 +1,6 @@
 from typing import Any
 
-from typing_extensions import override
+from typing import override
 
 from .base_parser import BaseResParser, BaseSearchResponse
 

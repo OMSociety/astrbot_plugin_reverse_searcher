@@ -19,7 +19,7 @@ import time
 from urllib.parse import urlparse
 
 from astrbot.api import logger
-from astrbot.core.utils.astrbot_path import get_astrbot_data_path
+from astrbot.api.util import get_astrbot_data_path
 
 # 拒绝的本地主机名（不区分大小写）
 _BLOCKED_HOSTNAMES = {

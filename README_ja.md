@@ -6,28 +6,15 @@
 
 **4 つのエンジンによる逆画像検索** —— AnimeTrace でキャラ判定 · SauceNAO で出典特定 · Google Lens で総合フォロー · Yandex で類似画像検索
 
-[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](https://github.com/OMSociety/astrbot_plugin_reverse_searcher)
-[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A5v4-green.svg)](https://github.com/AstrBotDevs/AstrBot)
+[![Version](https://img.shields.io/github/v/tag/OMSociety/astrbot_plugin_reverse_searcher?label=version&color=blue)](https://github.com/OMSociety/astrbot_plugin_reverse_searcher/releases)
+[![AstrBot](https://img.shields.io/badge/AstrBot-%E2%89%A54.30.0-green.svg)](https://github.com/AstrBotDevs/AstrBot)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-orange.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/OMSociety/astrbot_plugin_reverse_searcher)](https://github.com/OMSociety/astrbot_plugin_reverse_searcher/stargazers)
 [![Issues](https://img.shields.io/github/issues/OMSociety/astrbot_plugin_reverse_searcher)](https://github.com/OMSociety/astrbot_plugin_reverse_searcher/issues)
 
 </div>
 
-> 本プロジェクトは AI によって作成され、ソースコードの一部は [astrbot_plugin_img_rev_searcher_Ver2](https://github.com/Yanlyn/astrbot_plugin_img_rev_searcher_Ver2) を基にしています
-
----
-
-## 主な特徴
-
-| 特徴 | 説明 |
-|------|------|
-| **4 つの検索エンジン** | AnimeTrace はキャラ判定、SauceNAO は出典特定、Google Lens は総合バックアップ、Yandex は類似画像検索と、それぞれ役割分担 |
-| **キーワードトリガー** | `以图搜图`（画像検索）と画像を送るだけで検索でき、エンジンの別名（`a`/`s`/`g`/`y`）で素早く指定可能 |
-| **LLM による自律検索** | ボットが会話の意図から検索の要否と使用エンジンを自主的に判断。手動コマンド不要 |
-| **インテントルーティング** | キーワードの重み付きマッチングで最適なエンジンを自動選択。「これ誰」と言えば自動で AnimeTrace を使用 |
-| **美しい結果カード** | 検索結果をモダンなカード画像としてレンダリング（エンジンカラーのグラデーションヘッダー、類似度のカラーバッジ、AI 検出ラベル）。クラウドのテキスト画像化サービスに接続できない場合は自動で PIL にフォールバック |
-| **マルチエンジン自由切り替え** | エンジンは必要に応じて有効/無効化でき、失敗時は原因を表示し、別のエンジンで手動で再検索できます |
+> ソースコードの一部は [astrbot_plugin_img_rev_searcher_Ver2](https://github.com/Yanlyn/astrbot_plugin_img_rev_searcher_Ver2) を基にしています
 
 ---
 
@@ -37,6 +24,8 @@
 検索完了後、カード画像を自動生成。元画像と結果サムネイルを同じ画面に並べ、類似度がひと目でわかります:
 
 <img src="https://raw.githubusercontent.com/OMSociety/astrbot_plugin_reverse_searcher/main/docs/search_example.png" alt="検索結果カードの例" width="480" />
+
+カードはまず AstrBot のクラウドテキスト画像化（t2i）でレンダリングし、クラウドに到達できない、またはタイムアウトした場合は内蔵の PIL 描画にフォールバックして、カードはそのまま生成されます。
 
 ### キーワードトリガー
 `以图搜图` に画像を添えて送信（または引用メッセージへの返信）すると、ガイドに沿って検索できます:
@@ -75,6 +64,8 @@
 
 ### ステップ 1: インストール
 
+AstrBot 4.30.0 以上が必要です。
+
 AstrBot WebUI → プラグインマーケット → `astrbot_plugin_reverse_searcher` を検索
 
 ### ステップ 2: 最小構成（インストールするだけですぐ使える）
@@ -99,6 +90,8 @@ AstrBot WebUI → プラグインマーケット → `astrbot_plugin_reverse_sea
 | **yandex** | 類似画像検索 | Cookie 推奨（Yandex はボット対策が厳しく、未設定では CAPTCHA や結果なしになる場合あり） |
 | **saucenao** | 総合出典検索。Pixiv イラストの第一候補 | `api_key` 推奨 |
 | **google** | Google Lens 総合フォロー | SerpAPI Key が必要 |
+
+> **ヒント**：エンジンに到達できるかはサーバーの出口ネットワーク次第です。検索が遅い、または結果が出ない場合は、まず `proxies` にプロキシを設定してから再試行してください。
 
 ---
 
@@ -143,7 +136,7 @@ AstrBot WebUI → プラグインマーケット → `astrbot_plugin_reverse_sea
 | `google.hl` / `country` / `max_results` | 言語 / 地域 / 最大結果数 |
 | `saucenao.api_key` / `minsim` / `numres` | API Key / 最低類似度 / 結果数 |
 | `yandex.max_results` / `use_ru_fallback` | 結果数 / `.ru` ドメインへのフォールバック |
-| `yandex.cookies` | **Yandex の Cookie**（ボット対策が厳しく、未記入だと CAPTCHA で結果なしになる可能性あり。取得方法は Q4 を参照） |
+| `yandex.cookies` | **Yandex の Cookie**（ボット対策が厳しく、未記入だと CAPTCHA で結果なしになる可能性あり。ブラウザの開発者ツールのリクエストヘッダーから Cookie 全体をコピー） |
 
 > **プライバシーに関する開示: ローカル画像はサードパーティの画像ホストへアップロードされます** —— **ローカル画像**で **Google / Yandex** を検索する場合、プラグインは画像をまず一時画像ホスト（`tmpfiles.org` / `uguu.se` / `litterbox.catbox.moe` / `tmp.ninja`）へアップロードし、URL 形式で検索する必要があります。**つまり、あなたの画像は公開の一時画像ホストへアップロードされます**。保持期間はサードパーティが決めます。無効化するには `allow_third_party_image_host` を `false` に設定してください（この場合、この 2 エンジンではローカル画像検索ができず、画像 URL の使用か他のエンジンへの切り替えが必要です）。
 
@@ -207,50 +200,6 @@ AstrBot WebUI → プラグインマーケット → `astrbot_plugin_reverse_sea
 | `engine` | string | **必須**。エンジン名: `animetrace` / `saucenao` / `google` / `yandex` |
 
 ---
-
-## よくある質問
-
-### Q1: API Key が必要なエンジンは？
-
-| エンジン | 必要な設定 |
-|------|---------|
-| AnimeTrace / Yandex | 不要。インストールするだけですぐ使える |
-| SauceNAO | `api_key` 推奨（[無料申請](https://saucenao.com/user.php)、1 日 150 回まで） |
-| Google | [SerpAPI Key](https://serpapi.com/)（推奨）または Zenserp Key が必要 |
-
-### Q2: 中国本土のサーバーで検索が遅い / 検索できない？
-
-`proxies` にプロキシを設定してください（例: `http://127.0.0.1:7890`）。SauceNAO・Google・Yandex などのエンジンは中国本土の IP に対してリスク制御を行うため、プロキシは必須です。
-
-### Q3: 検索結果カードの画像が生成されない？
-
-プラグインはまず AstrBot のクラウド text-to-image（t2i）で HTML カードをレンダリングします。クラウドサービスに接続できない場合/タイムアウト時は**内蔵の PIL レンダリングへ自動フォールバック**（画像は生成されます）。両方失敗した場合のみプレーンテキストにフォールバックします。AstrBot を最新版にアップグレードするとクラウドレンダリングの安定性が向上します。
-
-### Q4: Yandex の Cookie の取得方法と入力内容は？
-
-Cookie とは、ブラウザがサイトへのログイン後に自動保存する認証情報のことです。入力するのは **`name1=value1; name2=value2` 形式の文字列 1 行全体**です。取得方法は 2 通りあります（どちらかを選択）:
-
-**方法 1: コンソールで 1 発取得（最も簡単。まずはこれを試してください）**
-1. ブラウザで https://yandex.com/images にアクセスし、**ログイン**します
-2. **F12** を押す → 上部の **Console（コンソール）** タブをクリック
-3. 下部の入力欄に `document.cookie` と入力し **Enter** を押す
-4. コンソールに Cookie 文字列 1 行がそのまま出力される → **それをコピー**（`yandexuid=1587138991653; ymex=1986384493.yrts.159; ...` のような形式）
-5. 制限: **HttpOnly** のフィールドはこの方法では取得できません —— **Yandex は重要フィールドの一部が HttpOnly のため、方法 2 を推奨**
-
-**方法 2: Network パネル（完全版。Yandex はこちらを推奨）**
-1. https://yandex.com/images にログインした状態で **F12** を押す → **Network（ネットワーク）** タブをクリック
-2. **注意: 上部のフィルター入力欄には何も入力しないでください**（入力するとリクエストが絞り込まれ、リストが空になります！）。空のままにしておく
-3. **ページを再読み込み**（F5）→ 左側にリクエスト一覧が表示される → **最初のリクエストをクリック**
-4. 右側で **Headers（ヘッダー）** を開く → 下へスクロールして **Request Headers（リクエストヘッダー）** を探す
-5. **`Cookie:`** で始まる行を見つける → **行全体をコピー**（`Cookie:` の後ろの内容すべて）
-
-コピーした内容は次のような形式です（値は実際のものによります）:
-```
-yandexuid=1587138991653; ymex=1986384493.yrts.159; Session_id=3:163...:0
-```
-行全体をプラグイン設定の `default_params.yandex.cookies` に貼り付ければ完了です。
-
-> **ヒント**：Yandex はボット対策が厳しく、Cookie 未記入だと CAPTCHA が発生して検索結果が得られない場合があります。プラグインが実際にリクエストするドメイン（yandex.com）から取得するのが最も確実です。
 
 ## 更新履歴
 

@@ -20,6 +20,7 @@
     "timeout_settings": {
         "description": "超时配置",
         "type": "object",
+        "collapsed": true,
         "items": {
             "search_params_timeout": {
                 "description": "等待搜索参数（引擎名、图片等）的时间（秒）",
@@ -32,6 +33,7 @@
     "keyword": {
         "description": "关键词",
         "type": "object",
+        "collapsed": true,
         "hint": "配置触发搜索的关键词和各搜索引擎的自定义关键词",
         "items": {
             "trigger_keywords": {
@@ -75,6 +77,7 @@
     "available_apis": {
         "description": "启用状态",
         "type": "object",
+        "collapsed": true,
         "items": {
             "animetrace": {
                 "description": "AnimeTrace",
@@ -101,6 +104,7 @@
     "default_params": {
         "description": "默认参数",
         "type": "object",
+        "collapsed": true,
         "items": {
             "animetrace": {
                 "description": "AnimeTrace",
@@ -133,12 +137,14 @@
                     "serpapi_key": {
                         "description": "SerpApi API Key",
                         "type": "string",
+                        "secret": true,
                         "hint": "可选 (推荐). 从 https://serpapi.com/ 申请. 使用Google Lens实现。",
                         "default": ""
                     },
                     "zenserp_key": {
                         "description": "Zenserp API Key",
                         "type": "string",
+                        "secret": true,
                         "hint": "可选 (备用). 从 https://zenserp.com/ 申请. 使用Google Reverse Image实现。",
                         "default": ""
                     },
@@ -169,6 +175,7 @@
                     "api_key": {
                         "description": "SauceNAO API密钥",
                         "type": "string",
+                        "secret": true,
                         "hint": "用于访问SauceNAO API，免费账户每日限制150次，每30秒4次",
                         "default": ""
                     },
@@ -212,6 +219,7 @@
                     "cookies": {
                         "description": "Yandex Cookie",
                         "type": "string",
+                        "secret": true,
                         "default": "",
                         "hint": "获取：登录 yandex.com/images 后 F12 → Console 标签 → 输入 document.cookie 回车复制（拿不到 HttpOnly 字段时改用：F12 → Network 标签（过滤框保持空白！）→ 刷新 → 点第一条请求 → Headers → 请求头 Cookie 行整行复制）。留空可能触发验证码导致无结果"
                     }

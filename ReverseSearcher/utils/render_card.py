@@ -1,6 +1,7 @@
 """搜索结果卡片渲染器
 
-主路径：HTML 模板 + AstrBot 文转图（云端 t2i）。
+主路径：HTML 模板 + AstrBot 文转图（云端 t2i）。渲染调用由插件实例注入
+（`Star.html_render` 绑定方法）；未注入时 HTML 路径直接返回 None 交给 PIL 回退。
 风格参考 astrbot.app（天蓝 #3c96ca 渐变 Header + 白色圆角卡片 + 柔和阴影）。
 源图/结果缩略图由本模块转 base64 data URI 内嵌（云端渲染器访问不了本地/外链）。
 
@@ -13,10 +14,10 @@ import asyncio
 import base64
 import html
 import io
+from collections.abc import Awaitable, Callable
 from pathlib import Path
 
 from astrbot.api import logger
-from astrbot.core import html_renderer
 from PIL import Image, ImageDraw, ImageFont
 
 from ..engine_registry import ENGINE_REGISTRY
@@ -110,7 +111,15 @@ def _img_to_data_uri(
 
 
 class ResultCardRenderer:
-    """搜索结果卡片渲染器（HTML 主路径 + PIL 回退）"""
+    """搜索结果卡片渲染器（HTML 主路径 + PIL 回退）
+
+    参数:
+        html_render: 插件注入的渲染协程（签名同 `Star.html_render`）；
+            为 None 时 HTML 路径返回 None，由调用方降级 PIL。
+    """
+
+    def __init__(self, html_render: Callable[..., Awaitable[str]] | None = None):
+        self._html_render = html_render
 
     # ── HTML 主路径 ────────────────────────────────────────
 
@@ -122,6 +131,8 @@ class ResultCardRenderer:
         ai_detect: bool | None = None,
     ) -> str | None:
         """HTML 模板渲染，返回本地图片路径；失败/超时返回 None（调用方降级）"""
+        if self._html_render is None:
+            return None
         data = {
             "engine_label": _engine_label(engine),
             "engine_color": _engine_color_hex(engine),
@@ -148,7 +159,7 @@ class ResultCardRenderer:
         }
         try:
             return await asyncio.wait_for(
-                html_renderer.render_custom_template(
+                self._html_render(
                     RESULT_CARD_TMPL,
                     data,
                     return_url=False,
@@ -169,6 +180,8 @@ class ResultCardRenderer:
 
     async def render_error_html_async(self, engine: str, error_msg: str) -> str | None:
         """错误提示卡片（HTML），返回图片路径；失败返回 None"""
+        if self._html_render is None:
+            return None
         data = {
             "engine_label": _engine_label(engine),
             "engine_color": _engine_color_hex(engine),
@@ -177,7 +190,7 @@ class ResultCardRenderer:
         }
         try:
             return await asyncio.wait_for(
-                html_renderer.render_custom_template(
+                self._html_render(
                     ERROR_TMPL,
                     data,
                     return_url=False,

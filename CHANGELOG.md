@@ -10,6 +10,22 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-02
+
+### 变更
+
+- **渲染调用统一走插件实例方法**：`main.py` 的引擎介绍图与 `ReverseSearcher/utils/render_card.py` 的结果/错误卡片改用 `self.html_render(...)`，渲染协程通过 `BaseSearchModel` 与 `ResultCardRenderer` 的构造参数注入，未注入时卡片走 PIL 回退。
+- **框架导入改走公开面**：`astrbot.core` 内部路径替换为 `astrbot.api` 导出（`get_astrbot_data_path`、`FunctionTool`、`AstrAgentContext`、`ContextWrapper`），`typing_extensions.override` 改用标准库 `typing.override`，`requirements.txt` 随之去掉 `typing_extensions`。
+- **插件元数据补齐**：`metadata.yaml` 新增 `astrbot_version: ">=4.30.0"`、`category: media`、`short_desc` 与 `links`，最低支持版本抬到 AstrBot 4.30.0。
+- **配置项支持密钥遮罩与折叠分组**：`serpapi_key`、`zenserp_key`、`saucenao.api_key`、`yandex.cookies` 标记 `secret`；`timeout_settings`、`keyword`、`available_apis`、`default_params` 四组默认折叠。
+
+### Changed
+
+- **Rendering now goes through the plugin instance method**: the engine intro image in `main.py` and the result/error cards in `ReverseSearcher/utils/render_card.py` call `self.html_render(...)`; the render coroutine is injected through the constructors of `BaseSearchModel` and `ResultCardRenderer`, and cards fall back to PIL when nothing is injected.
+- **Framework imports now use the public surface**: internal `astrbot.core` paths are replaced with exports from `astrbot.api` (`get_astrbot_data_path`, `FunctionTool`, `AstrAgentContext`, `ContextWrapper`), `typing_extensions.override` gives way to the standard library `typing.override`, and `requirements.txt` no longer lists `typing_extensions`.
+- **Plugin metadata completed**: `metadata.yaml` gains `astrbot_version: ">=4.30.0"`, `category: media`, `short_desc`, and `links`, and the minimum supported version is raised to AstrBot 4.30.0.
+- **Config entries support secret masking and collapsed groups**: `serpapi_key`, `zenserp_key`, `saucenao.api_key`, and `yandex.cookies` are marked `secret`; `timeout_settings`, `keyword`, `available_apis`, and `default_params` start collapsed.
+
 ## [1.2.0] - 2026-11-16
 
 ### 变更

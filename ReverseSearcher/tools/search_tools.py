@@ -11,12 +11,10 @@ from __future__ import annotations
 
 import asyncio
 
-from astrbot.api import logger
+from astrbot.api import FunctionTool, logger
+from astrbot.api.agents import AstrAgentContext, ContextWrapper
 from astrbot.api.message_components import Image as AstrImage
 from astrbot.api.message_components import Reply
-from astrbot.core.agent.run_context import ContextWrapper
-from astrbot.core.agent.tool import FunctionTool
-from astrbot.core.astr_agent_context import AstrAgentContext
 from pydantic import Field
 from pydantic.dataclasses import dataclass
 

@@ -115,6 +115,7 @@ class ReverseSearcherPlugin(Star):
             allow_third_party_image_host=config.get(
                 "allow_third_party_image_host", True
             ),
+            html_render=self.html_render,
         )
         self.state_handlers = {
             "waiting_engine": self._handle_waiting,
@@ -330,8 +331,6 @@ class ReverseSearcherPlugin(Star):
             return
 
         # ── HTML 模板渲染（优先）──
-        from astrbot.core import html_renderer
-
         from .ReverseSearcher.utils.templates import ENGINE_INTRO_TMPL
 
         engines_data = []
@@ -348,7 +347,7 @@ class ReverseSearcherPlugin(Star):
             )
         try:
             img_path = await asyncio.wait_for(
-                html_renderer.render_custom_template(
+                self.html_render(
                     ENGINE_INTRO_TMPL,
                     {"engines": engines_data},
                     return_url=False,

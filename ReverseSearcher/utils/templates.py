@@ -1,6 +1,6 @@
 """搜索结果 HTML/Jinja2 卡片模板。
 
-用于 AstrBot 文转图（html_renderer.render_custom_template）：
+用于 AstrBot 文转图（`Star.html_render`）：
 把反向搜索结果渲染成卡片图片（引擎色渐变 Header + 白色圆角卡片流）。
 
 设计风格参考 astrbot.app 官网（天蓝 #3c96ca 主色 + 藏青渐变 + 圆角卡片 + 柔和阴影）。

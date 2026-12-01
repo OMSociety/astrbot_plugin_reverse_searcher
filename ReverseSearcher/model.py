@@ -2,6 +2,7 @@ import asyncio
 import base64
 import io
 import re
+from collections.abc import Awaitable, Callable
 from pathlib import Path
 from typing import Any
 
@@ -38,6 +39,7 @@ class BaseSearchModel:
         timeout: int = 60,
         default_params: dict | None = None,
         allow_third_party_image_host: bool = True,
+        html_render: Callable[..., Awaitable[str]] | None = None,
     ):
         """
         初始化搜索模型
@@ -48,12 +50,15 @@ class BaseSearchModel:
             timeout: 请求超时时间(秒)
             default_params: 各引擎的默认参数（含 yandex 的 cookies）
             allow_third_party_image_host: 是否允许把本地图上传到第三方临时图床（Google/Yandex 本地图搜需要）
+            html_render: 插件注入的渲染协程（签名同 `Star.html_render`），
+                为 None 时结果卡片走 PIL 绘制
         """
         self.proxies = proxies
         self.cookies = cookies
         self.timeout = timeout
         self.default_params = default_params or {}
         self.allow_third_party_image_host = allow_third_party_image_host
+        self._html_render = html_render
 
     def _prepare_engine_params(self, api: str, search_params: dict) -> dict:
         """从搜索参数中提取引擎专属配置。
@@ -360,7 +365,7 @@ class BaseSearchModel:
         云端不可达/超时时自动降级为 PIL 手绘卡片。
         """
         try:
-            renderer = ResultCardRenderer()
+            renderer = ResultCardRenderer(self._html_render)
             img_path = await renderer.render_html_async(
                 api, items, source_image, ai_detect=ai_detect
             )
@@ -567,7 +572,7 @@ class BaseSearchModel:
     async def draw_error(self, api: str, error_msg: str) -> Image.Image:
         """绘制错误图像（HTML 卡片优先，失败降级 PIL）"""
         try:
-            renderer = ResultCardRenderer()
+            renderer = ResultCardRenderer(self._html_render)
             img_path = await renderer.render_error_html_async(api, error_msg)
             if img_path:
                 return await asyncio.to_thread(Image.open, img_path)

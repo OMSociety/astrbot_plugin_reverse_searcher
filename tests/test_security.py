@@ -10,7 +10,7 @@ import os
 import socket
 
 import pytest
-from astrbot.core.utils.astrbot_path import get_astrbot_data_path
+from astrbot.api.util import get_astrbot_data_path
 
 from ReverseSearcher.utils.security import (
     is_private_ip,
