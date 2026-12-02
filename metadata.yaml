@@ -5,7 +5,7 @@ short_desc: 四大引擎图片反搜，结果渲染为卡片图并供 LLM 主动
 version: 1.3.0
 author: OMSociety
 repo: https://github.com/OMSociety/astrbot_plugin_reverse_searcher
-category: 工具
+category: 实用工具
 astrbot_version: ">=4.30.0"
 links:
   issues: https://github.com/OMSociety/astrbot_plugin_reverse_searcher/issues
