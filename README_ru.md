@@ -14,8 +14,6 @@
 
 </div>
 
-> Часть исходного кода основана на [astrbot_plugin_img_rev_searcher_Ver2](https://github.com/Yanlyn/astrbot_plugin_img_rev_searcher_Ver2)
-
 ---
 
 ## Обзор возможностей
@@ -205,15 +203,10 @@ AstrBot WebUI → Маркетплейс плагинов → найдите `as
 
 > **[Посмотреть список изменений →](CHANGELOG.md)**
 
-## Поддержка и благодарности
+## Поддержка
 
 Если этот плагин вам полезен, поставьте Star. Вопросы и предложения оставляйте в [Issue](https://github.com/OMSociety/astrbot_plugin_reverse_searcher/issues) или [Pull Request](https://github.com/OMSociety/astrbot_plugin_reverse_searcher/pulls).
 
-- [AstrBot](https://github.com/AstrBotDevs/AstrBot) фреймворк опенсорсных чат-ботов
-- [astrbot_plugin_img_rev_searcher_Ver2](https://github.com/Yanlyn/astrbot_plugin_img_rev_searcher_Ver2) исходный проект
+## Лицензия и благодарности
 
-## Лицензия и автор
-
-Проект распространяется по лицензии **AGPL-3.0**.
-
-[@OMSociety](https://github.com/OMSociety)
+Проект поддерживается [OMSociety](https://github.com/OMSociety) и распространяется по лицензии [AGPL-3.0](LICENSE). Материалы третьих лиц распространяются на условиях соответствующих лицензий. См. [источники и благодарности](NOTICE.md).

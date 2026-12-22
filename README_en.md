@@ -14,8 +14,6 @@
 
 </div>
 
-> Part of the source code is based on [astrbot_plugin_img_rev_searcher_Ver2](https://github.com/Yanlyn/astrbot_plugin_img_rev_searcher_Ver2)
-
 ---
 
 ## Feature Overview
@@ -205,15 +203,10 @@ Search with a specified engine; called when the user explicitly requests a parti
 
 > **[View the changelog →](CHANGELOG.md)**
 
-## Support & Acknowledgements
+## Support
 
 If you find this plugin helpful, please consider giving it a Star. For issues and suggestions, feel free to open an [Issue](https://github.com/OMSociety/astrbot_plugin_reverse_searcher/issues) or a [Pull Request](https://github.com/OMSociety/astrbot_plugin_reverse_searcher/pulls).
 
-- [AstrBot](https://github.com/AstrBotDevs/AstrBot) open-source chatbot framework
-- [astrbot_plugin_img_rev_searcher_Ver2](https://github.com/Yanlyn/astrbot_plugin_img_rev_searcher_Ver2) the original project
+## License and acknowledgments
 
-## License & Author
-
-This project is licensed under **AGPL-3.0**.
-
-[@OMSociety](https://github.com/OMSociety)
+[OMSociety](https://github.com/OMSociety) maintains this project under the [AGPL-3.0](LICENSE) license. Third-party materials remain under their respective licenses. See [Sources and acknowledgments](NOTICE.md).

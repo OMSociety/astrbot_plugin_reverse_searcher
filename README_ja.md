@@ -14,8 +14,6 @@
 
 </div>
 
-> ソースコードの一部は [astrbot_plugin_img_rev_searcher_Ver2](https://github.com/Yanlyn/astrbot_plugin_img_rev_searcher_Ver2) を基にしています
-
 ---
 
 ## 機能概要
@@ -205,15 +203,10 @@ AstrBot WebUI → プラグインマーケット → `astrbot_plugin_reverse_sea
 
 > **[更新履歴を見る →](CHANGELOG.md)**
 
-## 応援と謝辞
+## サポート
 
 このプラグインが役に立ったら、Star をお願いします。問題や提案があれば [Issue](https://github.com/OMSociety/astrbot_plugin_reverse_searcher/issues) または [Pull Request](https://github.com/OMSociety/astrbot_plugin_reverse_searcher/pulls) へお寄せください。
 
-- [AstrBot](https://github.com/AstrBotDevs/AstrBot) オープンソースのチャットボットフレームワーク
-- [astrbot_plugin_img_rev_searcher_Ver2](https://github.com/Yanlyn/astrbot_plugin_img_rev_searcher_Ver2) オリジナルプロジェクト
+## ライセンスと謝辞
 
-## ライセンスと作者
-
-本プロジェクトは **AGPL-3.0** で公開されています。
-
-[@OMSociety](https://github.com/OMSociety)
+本プロジェクトは [OMSociety](https://github.com/OMSociety) が保守し、[AGPL-3.0](LICENSE) ライセンスで公開しています。第三者の著作物にはそれぞれのライセンスが適用されます。詳しくは[出典と謝辞](NOTICE.md)をご覧ください。
